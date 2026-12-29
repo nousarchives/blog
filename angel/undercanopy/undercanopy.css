@@ -19,6 +19,10 @@
 
 .uc a { color: inherit; }
 
+/* ── BACKGROUND: a net of lines, like the ground of the videos, that gives way under the pointer ── */
+.uc-net { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+@media print { .uc-net { display: none; } }
+
 /* ── LANGUAGE: every text exists in English and Spanish; <html lang> (set by the site toggle) picks one ── */
 html[lang^="es"] .uc [lang="en"], html:not([lang^="es"]) .uc [lang="es"] { display: none; }
 
@@ -44,7 +48,6 @@ html[lang^="es"] .uc [lang="en"], html:not([lang^="es"]) .uc [lang="es"] { displ
 .uc-list li { margin-bottom: 0.7rem; padding-left: 0.3rem; }
 .uc-list li::marker { color: var(--uc-muted); }
 .uc-list strong { color: var(--uc-ink); font-weight: 700; }
-.uc-todo { font-family: var(--font-mono); font-size: 0.7rem; line-height: 1.7; color: var(--uc-muted); border: 1px dashed var(--uc-muted); padding: 0.9rem 1rem; margin: 0 0 1.6rem; }
 
 /* ── NUMBER TILES ── */
 .uc-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); margin: 2.2rem 0; }

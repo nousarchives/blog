@@ -74,4 +74,76 @@
     }
     localize();
     new MutationObserver(localize).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+
+    // ── Background: a net of lines that gives way under the pointer ──
+    // Drawn only when something changes: on resize, on a theme change, and while the pointer moves.
+    const net = document.getElementById('uc-net');
+    const ctx = net && net.getContext('2d');
+    if (ctx) {
+        const STEP = 46, REACH = 190, PUSH = 26;
+        const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let w = 0, h = 0, cols = 0, rows = 0, ink = '#fff';
+        let px = -9999, py = -9999;      // where the pointer is
+        let ex = -9999, ey = -9999;      // where the net thinks it is, easing towards it
+        let strength = 0, target = 0, frame = 0;
+
+        function measure() {
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            w = window.innerWidth; h = window.innerHeight;
+            net.width = Math.round(w * dpr); net.height = Math.round(h * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            cols = Math.ceil(w / STEP) + 2; rows = Math.ceil(h / STEP) + 2;
+            ink = getComputedStyle(root).getPropertyValue('--uc-ink').trim() || '#fff';
+            draw();
+        }
+
+        // A knot of the net, pushed away from the pointer and less the further it is
+        function knot(i, j, out) {
+            let x = (i - 1) * STEP, y = (j - 1) * STEP;
+            const dx = x - ex, dy = y - ey, d = Math.hypot(dx, dy);
+            if (strength > 0.001 && d < REACH && d > 0.01) {
+                const f = (1 - d / REACH); const k = strength * PUSH * f * f / d;
+                x += dx * k; y += dy * k;
+            }
+            out[0] = x; out[1] = y;
+        }
+
+        function draw() {
+            ctx.clearRect(0, 0, w, h);
+            ctx.strokeStyle = ink; ctx.lineWidth = 1; ctx.globalAlpha = 0.085;
+            const p = [0, 0];
+            ctx.beginPath();
+            for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+                knot(i, j, p); if (i === 0) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]);
+            }
+            for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) {
+                knot(i, j, p); if (j === 0) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]);
+            }
+            ctx.stroke();
+        }
+
+        function tick() {
+            frame = 0;
+            ex += (px - ex) * 0.18; ey += (py - ey) * 0.18;
+            strength += (target - strength) * 0.12;
+            draw();
+            const moving = Math.abs(px - ex) + Math.abs(py - ey) > 0.3 || Math.abs(target - strength) > 0.004;
+            if (moving) frame = requestAnimationFrame(tick);
+        }
+        const wake = () => { if (!frame) frame = requestAnimationFrame(tick); };
+
+        if (!still) {
+            window.addEventListener('pointermove', e => {
+                if (e.pointerType === 'touch') return;
+                px = e.clientX; py = e.clientY;
+                if (target === 0 && strength < 0.01) { ex = px; ey = py; }
+                target = 1; wake();
+            }, { passive: true });
+            document.documentElement.addEventListener('pointerleave', () => { target = 0; wake(); });
+            window.addEventListener('blur', () => { target = 0; wake(); });
+        }
+        window.addEventListener('resize', measure);
+        new MutationObserver(measure).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+        measure();
+    }
 })();
