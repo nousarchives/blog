@@ -43,7 +43,7 @@
                : run.photos + ' photographs in ' + run.seconds + ' simulated seconds, at three times the speed.',
             (es ? 'Semilla ' : 'Seed ') + run.seed + '.',
         ];
-        if (run.dropped) parts.push(es ? 'Metas a las que no llegó: ' + run.dropped + '.' : 'Goals it did not reach: ' + run.dropped + '.');
+        if (run.dropped) parts.push(es ? 'No llegó a ' + run.dropped + ' de sus metas.' : 'It did not reach ' + run.dropped + ' of its goals.');
         parts.push(run.valid
             ? (es ? 'Pasa la comprobación de validez.' : 'It passes the validity check.')
             : (es ? 'No pasa la comprobación de validez (' + run.failed + ').' : 'It fails the validity check (' + run.failed + ').'));
