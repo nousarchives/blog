@@ -19,7 +19,7 @@ There is no test suite. The build pipeline serves as the validation step — if 
 
 ## Architecture
 
-NousArchives is a collaborative static blog. Authors write Markdown files; a Node.js build script converts them to HTML and publishes them automatically via GitHub Actions.
+NousArchives is a collaborative static blog. Authors write Markdown files; a Node.js build script converts them to HTML, the generated pages are committed with the article, and GitHub Pages serves them.
 
 ### Build pipeline (`scripts/build.js`)
 
@@ -60,13 +60,13 @@ authorSlug: angel|javi|antonio
 
 A post whose frontmatter has `page: <dir>` is not rendered from its Markdown body. `build.js` takes `<author>/<dir>/content.html`, wraps it with the shared head, nav and footer, and writes `<author>/<dir>/index.html`. The post is listed like any other, with that page as its URL. Styles, scripts and other assets of the page live in the same directory.
 
-### CI/CD (`.github/workflows/publish.yml`)
+### CI/CD (`.github/workflows/`)
 
-Pushes to `main` that touch author Markdown files trigger the pipeline:
+`main` only takes pull requests, so nothing can commit after a merge. Generated `.html` files and `posts.js` are committed in the pull request itself: run `npm run build` and add everything it changes.
 
-1. `npm install` + `node scripts/build.js`
-2. The bot auto-commits generated `.html` and `posts.js` with `[skip ci]` in the message to prevent loops
-3. GitHub Pages (`static.yml`) serves the resulting static files
+1. `ci.yml` runs on every pull request: `npm ci` + `node scripts/build.js`, failing if the build creates files that are not in the pull request, and a secret scan
+2. `codeql.yml` analyses the JavaScript and the workflows
+3. GitHub Pages (`static.yml`) serves the static files on every push to `main`
 
 ### Adding a new author
 
