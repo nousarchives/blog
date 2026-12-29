@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What is seen from under a lemon tree — NousArchives</title>
+    <link rel="icon" type="image/jpeg" href="../../logo_color.jpg">
+    <link rel="stylesheet" href="../../style.css?v=57087227">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@300;400;500&family=Open+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <script src="../../i18n.js?v=03bb388a"></script>
+</head>
+<body class="custom-page angel-page">
+    <div class="progress-bar" id="progress-bar"></div>
+    <nav class="topnav">
+        <span class="nav-left" data-i18n="nav.established">EST. NOV 25</span>
+        <a href="../../" class="nav-center" aria-label="nous Archives">
+            <span class="nav-wordmark" id="nav-wordmark">
+                <span class="ht-n">n</span><span class="ht-ous">ous</span><span class="ht-line" aria-hidden="true"></span><span class="ht-A">A</span><span class="ht-rchives">rchives</span>
+            </span>
+        </a>
+        <div class="nav-links">
+            <button class="lang-toggle" id="lang-toggle" onclick="window.i18n.toggle()">EN</button>
+            <button class="dark-toggle" id="dark-toggle" aria-label="Modo oscuro" data-i18n-aria="nav.darkmode">◐</button>
+            <a href="../../archivo.html" data-i18n="nav.archive">Archivo</a>
+            <a href="https://youtube.com/@NousArchives" target="_blank">YouTube ↗</a>
+            <a href="https://github.com/nousarchives/blog" target="_blank">GitHub ↗</a>
+        </div>
+    </nav>
+<!--
+  Project page of undercanopy, the simulation study in allepuzz/citrus-scout.
+  Source of this page. build.js wraps it with the shared head, nav and footer into index.html.
+  Every number is copied from the README of the project, which takes it from analysis/tables/.
+  The videos in video/ are recorded with locomotion.render and recompressed; robots/ is the
+  3D viewer of the project (docs/robots/), copied as it is.
+-->
+<link rel="stylesheet" href="undercanopy.css?v=afc3881f">
+
+<main class="uc">
+    <canvas class="uc-net" id="uc-net" aria-hidden="true"></canvas>
+
+    <header class="uc-hero">
+        <div class="uc-meta">
+            <a href="../">Ángel Allepuz</a><span>·</span><span lang="en">Simulation</span><span lang="es">Simulación</span><span>·</span><span lang="en">December 2026</span><span lang="es">Diciembre de 2026</span>
+        </div>
+        <h1 class="uc-title" lang="en">What is seen from under a lemon tree</h1><h1 class="uc-title" lang="es">Lo que se ve desde debajo de un limonero</h1>
+        <p class="uc-subtitle" lang="en">What can a ground robot under a lemon tree see of its leaves?</p><p class="uc-subtitle" lang="es">¿Qué ve de las hojas de un limonero un robot terrestre que mira desde debajo de la copa?</p>
+        <div class="uc-actions">
+            <a class="uc-btn" href="https://github.com/allepuzz/citrus-scout/tree/main/undercanopy" lang="en">Code and results (GitHub)</a><a class="uc-btn" href="https://github.com/allepuzz/citrus-scout/tree/main/undercanopy" lang="es">Código y resultados (GitHub)</a>
+            <a class="uc-btn" href="#videos" lang="en">The nine videos</a><a class="uc-btn" href="#videos" lang="es">Los nueve vídeos</a>
+            <a class="uc-btn" href="#robots" lang="en">The robots in 3D</a><a class="uc-btn" href="#robots" lang="es">Los robots en 3D</a>
+        </div>
+    </header>
+
+    <!-- 01 ─────────────────────────────────────────────────────────── -->
+    <section class="uc-prose" id="question">
+        <div class="uc-label"><span>01</span> <span lang="en">The question</span><span lang="es">La pregunta</span></div>
+        <p lang="en">A drone sees the crown of a lemon tree from above and a person sees it from outside, but the undersides of the inner leaves stay hidden from both. I wanted to know how much of those undersides a small camera would see if it passed under the tree looking up, and what a robot would have to do to carry it there. I had neither an orchard nor a robot, so I simulated all of it.</p><p lang="es">Un dron ve la copa de un limonero por arriba y una persona la ve por fuera, pero el envés de las hojas de dentro queda oculto para los dos. Quise saber cuánto de ese envés vería una cámara pequeña que pasara por debajo del árbol mirando hacia arriba, y qué tendría que hacer un robot para llevarla hasta ahí. No tenía un huerto ni un robot, así que lo simulé todo.</p>
+        <p lang="en">Everything here is simulation, as a first step towards disease scouting from the ground. Three things hold for every number on this page.</p><p lang="es">Todo aquí es simulación, como primer paso hacia la búsqueda de enfermedades desde el suelo. Tres cosas valen para todas las cifras de esta página.</p>
+        <ul class="uc-list">
+            <li lang="en"><strong>No real data.</strong> Every number comes from the simulator, and nothing is calibrated in an orchard.</li><li lang="es"><strong>Sin datos reales.</strong> Todas las cifras salen del simulador y nada está calibrado en un huerto.</li>
+            <li lang="en"><strong>Exploratory.</strong> No hypothesis is confirmed or refuted. Each change of plan is dated in the project's <code>HYPOTHESES.md</code>.</li><li lang="es"><strong>Exploratorio.</strong> No se confirma ni se refuta ninguna hipótesis. Cada cambio de plan está fechado en el <code>HYPOTHESES.md</code> del proyecto.</li>
+            <li lang="en"><strong>Seen is not detected.</strong> The simulator says whether a leaf is seen and at what resolution. It makes no claim about any disease.</li><li lang="es"><strong>Visto no es detectado.</strong> El simulador dice si una hoja se ve y con qué resolución. No afirma nada sobre ninguna enfermedad.</li>
+        </ul>
+    </section>
+
+    <!-- 02 ─────────────────────────────────────────────────────────── -->
+    <section class="uc-prose" id="robots">
+        <div class="uc-label"><span>02</span> <span lang="en">Three robots</span><span lang="es">Tres robots</span></div>
+        <p lang="en">The three machines are invented for this study, at the size of an orchard, and simulated in MuJoCo. Each has one joint and one motor per degree of freedom and a mass budget per part, and every run is checked for physical validity.</p><p lang="es">Las tres máquinas están inventadas para este estudio, al tamaño de un huerto, y simuladas en MuJoCo. Cada una tiene una articulación y un motor por grado de libertad y un presupuesto de masa por pieza, y cada ejecución pasa una comprobación de validez física.</p>
+        <div class="uc-tablewrap">
+            <table class="uc-data uc-text">
+                <thead><tr><th>Robot</th><th><span lang="en">Mass</span><span lang="es">Masa</span></th><th><span lang="en">Moves by</span><span lang="es">Cómo se mueve</span></th></tr></thead>
+                <tbody>
+                    <tr><th><span lang="en">Hexapod</span><span lang="es">Hexápodo</span></th><td>12 kg</td><td><span lang="en">18 servos, tripod gait; feet feel the ground and the body is levelled</span><span lang="es">18 servos, andar en trípode; los pies sienten el suelo y el cuerpo se nivela</span></td></tr>
+                    <tr><th><span lang="en">Steered rover</span><span lang="es">Rover direccionable</span></th><td>13.5 kg</td><td><span lang="en">four wheels, each steered on its own kingpin</span><span lang="es">cuatro ruedas, cada una dirigida sobre su propio pivote</span></td></tr>
+                    <tr><th><span lang="en">Skid-steer rover</span><span lang="es">Rover de giro por deslizamiento</span></th><td>12 kg</td><td><span lang="en">four wheels, skid steering, a rocker per side</span><span lang="es">cuatro ruedas, giro por deslizamiento, un balancín por lado</span></td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p class="uc-note" lang="en">The hexapod was first run with a blind gait. Feeling the ground is an improvement of the same machine, so only that version is shown. The blind runs stay in the tables of the project.</p><p class="uc-note" lang="es">El hexápodo se ejecutó primero con un andar ciego. Sentir el suelo es una mejora de la misma máquina, así que solo se enseña esa versión. Las ejecuciones ciegas siguen en las tablas del proyecto.</p>
+    </section>
+
+    <section class="uc-wide">
+        <div class="uc-stage">
+            <iframe src="robots/index.html" title="The three robots in 3D" loading="lazy" allow="fullscreen"></iframe>
+        </div>
+        <p class="uc-caption" lang="en">Drag to orbit. In Stand each joint moves by hand, only about its real axis. Flat, Rough and Ridges play one lap round a trunk recorded from the simulation. <a href="robots/index.html">Open it on its own page</a>.</p><p class="uc-caption" lang="es">Arrastra para girar. En Stand cada articulación se mueve a mano, solo por su eje real. Flat, Rough y Ridges reproducen una vuelta al tronco grabada de la simulación. <a href="robots/index.html">Ábrelo en su propia página</a>.</p>
+    </section>
+
+    <!-- 03 ─────────────────────────────────────────────────────────── -->
+    <section class="uc-prose" id="leaves">
+        <div class="uc-label"><span>03</span> <span lang="en">What a camera under the tree adds</span><span lang="es">Lo que añade una cámara bajo el árbol</span></div>
+        <p lang="en">A tree is a crown of flat leaves around straight branches. Three sets of cameras look at it, one from the air, one from outside the crown, and a grid of 20 photographs taken from 30 cm above the ground, looking straight up. A leaf side counts as seen when a camera resolves it at 0.5 pixels per millimetre or better.</p><p lang="es">Un árbol es una copa de hojas planas alrededor de ramas rectas. Lo miran tres conjuntos de cámaras, uno desde el aire, otro desde fuera de la copa y una rejilla de 20 fotos hechas a 30 cm del suelo, mirando recto hacia arriba. Una cara de una hoja cuenta como vista cuando una cámara la resuelve a 0,5 píxeles por milímetro o más.</p>
+        <div class="uc-tablewrap">
+            <table class="uc-data">
+                <thead><tr>
+                    <th><span lang="en">Leaf density [m²/m³]</span><span lang="es">Densidad foliar [m²/m³]</span></th>
+                    <th><span lang="en">Aerial + exterior</span><span lang="es">Aéreas + exteriores</span></th>
+                    <th><span lang="en">Under the canopy alone</span><span lang="es">Solo bajo la copa</span></th>
+                    <th><span lang="en">All three</span><span lang="es">Las tres</span></th>
+                </tr></thead>
+                <tbody>
+                    <tr><th>1</th><td>50.3 / 62.6</td><td>4.8 / 74.3</td><td>51.9 / 92.1</td></tr>
+                    <tr><th>2</th><td>32.1 / 39.9</td><td>2.9 / 50.2</td><td>33.9 / 71.8</td></tr>
+                    <tr><th>4</th><td>16.7 / 20.4</td><td>1.3 / 19.2</td><td>17.7 / 35.5</td></tr>
+                    <tr><th>8</th><td>8.3 / 10.0</td><td>0.6 / 6.5</td><td>8.7 / 15.2</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p class="uc-note" lang="en">Share of leaves, in %, with upper side / underside seen. 30 trees per density, intervals below 1 point.</p><p class="uc-note" lang="es">Porcentaje de hojas con el haz / el envés visto. 30 árboles por densidad, intervalos por debajo de 1 punto.</p>
+        <p lang="en">The photographs from below add 15 to 32 points of undersides, up to density 4, and almost nothing of upper sides. From density 3 upwards most leaves are seen by nobody. Which density a real lemon tree has is not known until it is measured in the orchard.</p><p lang="es">Las fotos desde abajo añaden entre 15 y 32 puntos de envés, hasta densidad 4, y casi nada de haz. A partir de densidad 3 la mayoría de las hojas no las ve nadie. Qué densidad tiene un limonero real no se sabe hasta medirlo en el huerto.</p>
+    </section>
+
+    <!-- 04 ─────────────────────────────────────────────────────────── -->
+    <section class="uc-prose" id="videos">
+        <div class="uc-label"><span>04</span> <span lang="en">Nine runs</span><span lang="es">Nueve ejecuciones</span></div>
+        <p lang="en">Each robot on each of three grounds. Nobody gives the robot its photo points. It maps the outline of the tree from its own photographs, goes where the next photograph is worth most, and stops when the outline is closed.</p><p lang="es">Cada robot en cada uno de tres suelos. Nadie le da al robot los puntos de foto. Dibuja el contorno del árbol con sus propias fotos, va adonde la siguiente foto vale más y para cuando el contorno está cerrado.</p>
+        <p lang="en">The main view circles the tree and the inset is the robot's camera, looking up. Leaves turn white when a photograph adds their underside. The lemons are the only colour. A filled dot <span class="uc-fruit">●</span> is a lemon the robot has found and a ring <span class="uc-fruit">○</span> is one still hidden.</p><p lang="es">La vista principal da la vuelta al árbol y el recuadro es la cámara del robot, mirando hacia arriba. Las hojas se vuelven blancas cuando una foto añade su envés. Los limones son el único color. Un punto relleno <span class="uc-fruit">●</span> es un limón que el robot ha encontrado y un anillo <span class="uc-fruit">○</span> es uno que sigue oculto.</p>
+    </section>
+
+    <section class="uc-wide" id="uc-videos">
+        <div class="uc-picker" role="group" aria-label="Robot and ground">
+            <span class="uc-head"></span>
+            <span class="uc-head" lang="en">Flat</span><span class="uc-head" lang="es">Plano</span>
+            <span class="uc-head" lang="en">Ridges, 15 cm</span><span class="uc-head" lang="es">Caballones, 15 cm</span>
+            <span class="uc-head" lang="en">Orchard</span><span class="uc-head" lang="es">Huerto</span>
+
+            <span class="uc-head" lang="en">Hexapod</span><span class="uc-head" lang="es">Hexápodo</span>
+            <button type="button" data-robot="hexapod_touch" data-ground="flat"></button>
+            <button type="button" data-robot="hexapod_touch" data-ground="ridges"></button>
+            <button type="button" data-robot="hexapod_touch" data-ground="orchard"></button>
+
+            <span class="uc-head" lang="en">Steered rover</span><span class="uc-head" lang="es">Rover direccionable</span>
+            <button type="button" data-robot="steer_rover" data-ground="flat"></button>
+            <button type="button" data-robot="steer_rover" data-ground="ridges"></button>
+            <button type="button" data-robot="steer_rover" data-ground="orchard"></button>
+
+            <span class="uc-head" lang="en">Skid-steer rover</span><span class="uc-head" lang="es">Rover de deslizamiento</span>
+            <button type="button" data-robot="rover" data-ground="flat"></button>
+            <button type="button" data-robot="rover" data-ground="ridges"></button>
+            <button type="button" data-robot="rover" data-ground="orchard"></button>
+        </div>
+        <div class="uc-stage">
+            <video id="uc-video" controls playsinline muted loop preload="none"></video>
+        </div>
+        <p class="uc-caption" id="uc-video-caption" aria-live="polite"></p>
+    </section>
+
+    <!-- 05 ─────────────────────────────────────────────────────────── -->
+    <section class="uc-prose" id="getting-there">
+        <div class="uc-label"><span>05</span> <span lang="en">Getting there</span><span lang="es">Llegar</span></div>
+        <p lang="en">The measured task is fixed and consists of visiting 20 photo points under one tree and stopping at each. The ground is a random orchard floor, with rough soil, basin rings, beds, furrows, stones, sticks, hoses and loose lemons, and each leg is planned with A* on the true map. These are twenty grounds that no controller was tuned on.</p><p lang="es">La tarea que se mide es fija y consiste en visitar 20 puntos de foto bajo un árbol y parar en cada uno. El suelo es un suelo de huerto aleatorio, con tierra rugosa, alcorques, bancales, surcos, piedras, palos, mangueras y limones caídos, y cada tramo se planifica con A* sobre el mapa verdadero. Son veinte tierras sobre las que no se ajustó ningún controlador.</p>
+        <div class="uc-tablewrap">
+            <table class="uc-data">
+                <thead><tr><th></th><th><span lang="en">Steered rover</span><span lang="es">Rover direccionable</span></th><th><span lang="en">Skid-steer rover</span><span lang="es">Rover de deslizamiento</span></th><th><span lang="en">Hexapod</span><span lang="es">Hexápodo</span></th></tr></thead>
+                <tbody>
+                    <tr><th><span lang="en">Points reached %</span><span lang="es">Puntos alcanzados %</span></th><td>78 ± 5</td><td>78 ± 4</td><td>78 ± 5</td></tr>
+                    <tr><th><span lang="en">Reached, among points with a path %</span><span lang="es">Alcanzados, entre los que tienen camino %</span></th><td>100 ± 0</td><td>99.4 ± 0.8</td><td>99.4 ± 1.3</td></tr>
+                    <tr><th><span lang="en">Route time s</span><span lang="es">Tiempo de ruta s</span></th><td class="is-best">52 ± 2</td><td>93 ± 9</td><td>112 ± 14</td></tr>
+                    <tr><th><span lang="en">Camera tilt at the shutter, degrees</span><span lang="es">Inclinación de la cámara al disparar, grados</span></th><td>6.7 ± 1.5</td><td>6.9 ± 1.5</td><td class="is-best">1.1 ± 0.4</td></tr>
+                    <tr><th><span lang="en">Energy J/m</span><span lang="es">Energía J/m</span></th><td class="is-best">39 ± 1</td><td>105 ± 7</td><td>432 ± 15</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p class="uc-note" lang="en">Mean over 20 grounds with 95 % intervals.</p><p class="uc-note" lang="es">Media de 20 tierras con intervalos del 95 %.</p>
+        <p lang="en">About a fifth of the points have no path at all, because a stone sits too close. That is the same for the three robots, and it is why they all stop at 78 %. The steered rover reaches every point that has a path, fastest and cheapest. Legs cost several times the energy per metre of wheels, and buy a level camera. 3 of these 60 runs fail the validity check for sinking into the ground.</p><p lang="es">Alrededor de una quinta parte de los puntos no tiene camino, porque hay una piedra demasiado cerca. Es igual para los tres robots, y por eso los tres se quedan en el 78 %. El rover direccionable llega a todos los puntos que tienen camino, y es el más rápido y el más barato. Las patas cuestan varias veces la energía por metro de las ruedas, y a cambio dan una cámara nivelada. 3 de estas 60 ejecuciones fallan la comprobación de validez por hundirse en el suelo.</p>
+    </section>
+
+    <!-- 06 ─────────────────────────────────────────────────────────── -->
+    <section class="uc-prose" id="seeing">
+        <div class="uc-label"><span>06</span> <span lang="en">What each robot's photographs see</span><span lang="es">Lo que ven las fotos de cada robot</span></div>
+        <p lang="en">The leaf study assumes 20 level photographs, one exactly at each point. Here each robot's own photographs are cast on the tree, only at the points it reached and with the camera where and how it really stood.</p><p lang="es">El estudio de hojas supone 20 fotos niveladas, una exactamente en cada punto. Aquí se proyectan sobre el árbol las fotos de cada robot, solo en los puntos a los que llegó y con la cámara donde y como estaba de verdad.</p>
+        <div class="uc-tablewrap">
+            <table class="uc-data">
+                <thead><tr><th><span lang="en">Photographs</span><span lang="es">Fotos</span></th><th><span lang="en">Steered rover</span><span lang="es">Rover direccionable</span></th><th><span lang="en">Skid-steer rover</span><span lang="es">Rover de deslizamiento</span></th><th><span lang="en">Hexapod</span><span lang="es">Hexápodo</span></th></tr></thead>
+                <tbody>
+                    <tr><th><span lang="en">Ideal grid of 20</span><span lang="es">Rejilla ideal de 20</span></th><td>32.0 ± 0.3</td><td>32.0 ± 0.3</td><td>32.0 ± 0.3</td></tr>
+                    <tr><th><span lang="en">Level, at the points reached</span><span lang="es">Niveladas, en los puntos alcanzados</span></th><td>26.6 ± 1.3</td><td>26.5 ± 1.2</td><td>26.5 ± 1.3</td></tr>
+                    <tr><th><span lang="en">The robot's real camera</span><span lang="es">La cámara real del robot</span></th><td>24.7 ± 1.6</td><td>24.3 ± 1.6</td><td>25.8 ± 1.3</td></tr>
+                    <tr><th><span lang="en">Real camera, 1/30 s exposure</span><span lang="es">Cámara real, exposición de 1/30 s</span></th><td>24.4 ± 1.5</td><td>24.1 ± 1.6</td><td>13.3 ± 1.5</td></tr>
+                    <tr><th><span lang="en">The same, shooting once still</span><span lang="es">Lo mismo, disparando al estar quieta</span></th><td>24.6 ± 1.6</td><td>24.1 ± 1.7</td><td>24.3 ± 1.9</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p class="uc-note" lang="en">Share of all leaf undersides, in %, that are hidden from outside and found. Leaf density 2, the same twenty grounds. From outside 40 % of the undersides are seen.</p><p class="uc-note" lang="es">Porcentaje de todos los enveses que están ocultos desde fuera y se encuentran. Densidad foliar 2, las mismas veinte tierras. Desde fuera se ve el 40 % de los enveses.</p>
+        <p lang="en">Most of the loss is points not reached. Tilt and position cost 1 to 2 points. One second after stopping the hexapod is still turning about 2 degrees per second, and at 1/30 s that blur halves what it sees. Waiting until the gyroscope reads still removes it. With a still camera the three robots see the same. The difference between robots is in getting there.</p><p lang="es">La mayor parte de la pérdida son puntos no alcanzados. La inclinación y la posición cuestan entre 1 y 2 puntos. Un segundo después de parar, el hexápodo sigue girando unos 2 grados por segundo, y a 1/30 s ese desenfoque reduce a la mitad lo que ve. Esperar a que el giróscopo marque quieto lo elimina. Con la cámara quieta los tres robots ven lo mismo. La diferencia entre robots está en llegar.</p>
+    </section>
+
+    <!-- 07 ─────────────────────────────────────────────────────────── -->
+    <section class="uc-prose" id="exploring">
+        <div class="uc-label"><span>07</span> <span lang="en">The robot decides</span><span lang="es">El robot decide</span></div>
+        <p lang="en">The videos above show the exploring robot. It has two rules and nothing is learnt. One sends it to the nearest open edge of the outline and the other to where a photograph is worth most. It drops a goal after 6 seconds without getting nearer.</p><p lang="es">Los vídeos de arriba enseñan al robot explorador. Tiene dos reglas y no aprende nada. Una lo manda al borde abierto más cercano del contorno y la otra adonde una foto vale más. Abandona una meta tras 6 segundos sin acercarse.</p>
+        <div class="uc-tablewrap">
+            <table class="uc-data">
+                <thead><tr><th>Robot</th><th><span lang="en">Rule</span><span lang="es">Regla</span></th><th><span lang="en">Added in 20 photos %</span><span lang="es">Añadido en 20 fotos %</span></th><th><span lang="en">Photos</span><span lang="es">Fotos</span></th><th><span lang="en">Route time s</span><span lang="es">Tiempo de ruta s</span></th></tr></thead>
+                <tbody>
+                    <tr><th><span lang="en">Steered rover</span><span lang="es">Rover direccionable</span></th><td><span lang="en">nearest</span><span lang="es">más cercano</span></td><td>9.5 ± 0.5</td><td>26 ± 2</td><td>77 ± 5</td></tr>
+                    <tr><th><span lang="en">Steered rover</span><span lang="es">Rover direccionable</span></th><td><span lang="en">value</span><span lang="es">valor</span></td><td>11.7 ± 0.3</td><td>38 ± 1</td><td>117 ± 5</td></tr>
+                    <tr><th><span lang="en">Skid-steer rover</span><span lang="es">Rover de deslizamiento</span></th><td><span lang="en">nearest</span><span lang="es">más cercano</span></td><td>10.0 ± 0.4</td><td>25 ± 1</td><td>131 ± 10</td></tr>
+                    <tr><th><span lang="en">Skid-steer rover</span><span lang="es">Rover de deslizamiento</span></th><td><span lang="en">value</span><span lang="es">valor</span></td><td>10.5 ± 1.5</td><td>29 ± 6</td><td>140 ± 28</td></tr>
+                    <tr><th><span lang="en">Hexapod</span><span lang="es">Hexápodo</span></th><td><span lang="en">nearest</span><span lang="es">más cercano</span></td><td>9.6 ± 0.5</td><td>25 ± 1</td><td>156 ± 7</td></tr>
+                    <tr><th><span lang="en">Hexapod</span><span lang="es">Hexápodo</span></th><td><span lang="en">value</span><span lang="es">valor</span></td><td>12.0 ± 0.3</td><td>38 ± 1</td><td>283 ± 41</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p class="uc-note" lang="en">Undersides hidden from outside and added by the robot, as a share of all leaves. Twenty grounds, leaf density 4. The ideal grid of 20 photographs adds 15 %.</p><p class="uc-note" lang="es">Enveses ocultos desde fuera y añadidos por el robot, como porcentaje de todas las hojas. Veinte tierras, densidad foliar 4. La rejilla ideal de 20 fotos añade un 15 %.</p>
+        <p lang="en">Paired by ground, choosing by value adds 2.2 ± 0.6 points in the first 20 photographs for the steered rover and 2.5 ± 0.5 for the hexapod. For the skid-steer rover the gain is 0.6 ± 1.5, which includes zero. It costs about 12 more photographs and 40 to 130 seconds more. The value given to a photograph beforehand follows what it brings, with a correlation of 0.70 over 3,480 photographs. The skid-steer rover tipped over on 6 of 20 grounds when choosing by value, and on none when going to the nearest edge. This was not investigated.</p><p lang="es">Emparejado por tierra, elegir por valor añade 2,2 ± 0,6 puntos en las primeras 20 fotos al rover direccionable y 2,5 ± 0,5 al hexápodo. En el rover de deslizamiento la ganancia es de 0,6 ± 1,5, que incluye el cero. Cuesta unas 12 fotos más y entre 40 y 130 segundos más. El valor que se da a una foto de antemano sigue lo que luego trae, con una correlación de 0,70 en 3480 fotos. El rover de deslizamiento volcó en 6 de 20 tierras al elegir por valor, y en ninguna al ir al borde más cercano. No se investigó.</p>
+    </section>
+
+    <!-- 08 ─────────────────────────────────────────────────────────── -->
+    <section class="uc-prose" id="limits">
+        <div class="uc-label"><span>08</span> <span lang="en">Limits</span><span lang="es">Límites</span></div>
+        <ul class="uc-list">
+            <li lang="en"><strong>Rigid ground.</strong> No mud, loose soil or grass. The orchard floor is plausible, not measured. Every size and probability is a guess.</li><li lang="es"><strong>Suelo rígido.</strong> Sin barro, tierra suelta ni hierba. El suelo de huerto es verosímil, no medido. Cada tamaño y cada probabilidad es una suposición.</li>
+            <li lang="en"><strong>Perfect knowledge.</strong> The planner knows the map and the robot knows its pose exactly. The sensors have no noise.</li><li lang="es"><strong>Conocimiento perfecto.</strong> El planificador conoce el mapa y el robot conoce su pose exacta. Los sensores no tienen ruido.</li>
+            <li lang="en"><strong>Invented machines.</strong> Masses, torques and top speeds are assumptions, and the route times follow from them.</li><li lang="es"><strong>Máquinas inventadas.</strong> Masas, pares y velocidades máximas son supuestos, y los tiempos de ruta salen de ellos.</li>
+            <li lang="en"><strong>A simple tree and an ideal camera.</strong> Leaves are flat squares with random orientation. There is no focus, light or rolling-shutter model.</li><li lang="es"><strong>Un árbol simple y una cámara ideal.</strong> Las hojas son cuadrados planos con orientación aleatoria. No hay modelo de enfoque, de luz ni de obturador rodante.</li>
+            <li lang="en"><strong>Decisions taken with the results in view.</strong> The value rule, the still-camera rule and the choice to present three robots instead of four came after seeing results. The robot left out is the one that did worst.</li><li lang="es"><strong>Decisiones tomadas con los resultados a la vista.</strong> La regla de valor, la de la cámara quieta y la decisión de presentar tres robots en vez de cuatro llegaron después de ver resultados. El robot que quedó fuera es el que peor iba.</li>
+            <li lang="en"><strong>The hexapod drags its feet on uneven ground,</strong> and wedges against an obstacle on 5 of 40 grounds, with no way out.</li><li lang="es"><strong>El hexápodo arrastra los pies en suelo irregular,</strong> y se encaja contra un obstáculo en 5 de 40 tierras, sin forma de salir.</li>
+        </ul>
+    </section>
+
+    <!-- 09 ─────────────────────────────────────────────────────────── -->
+    <section class="uc-prose" id="next">
+        <div class="uc-label"><span>09</span> <span lang="en">What is left</span><span lang="es">Lo que falta</span></div>
+        <p class="uc-big" lang="en">What tells one robot from another is not what it sees but whether it gets there.</p><p class="uc-big" lang="es">Lo que distingue a un robot de otro no es lo que ve sino si llega.</p>
+        <p lang="en">In the simulator, the photographs from below add 15 to 32 points of leaf undersides seen. None of this says what happens in a real orchard. The next step is not more simulation. It is a calibration photograph under a real lemon tree, to learn what leaf density it has, and a measurement of the ground the robot would stand on.</p><p lang="es">En el simulador, las fotos desde abajo añaden entre 15 y 32 puntos de envés visto. Nada de esto dice qué pasa en un huerto de verdad. El siguiente paso no es más simulación. Es una foto de calibración bajo un limonero real, para saber qué densidad de hojas tiene, y medir el suelo que pisaría el robot.</p>
+    </section>
+
+    <section class="uc-end">
+        <a class="uc-btn" href="https://github.com/allepuzz/citrus-scout/tree/main/undercanopy" lang="en">Code and results (GitHub)</a><a class="uc-btn" href="https://github.com/allepuzz/citrus-scout/tree/main/undercanopy" lang="es">Código y resultados (GitHub)</a>
+        <a class="uc-btn" href="https://github.com/allepuzz/citrus-scout/blob/main/undercanopy/HYPOTHESES.md" lang="en">The dated plan (HYPOTHESES.md)</a><a class="uc-btn" href="https://github.com/allepuzz/citrus-scout/blob/main/undercanopy/HYPOTHESES.md" lang="es">El plan fechado (HYPOTHESES.md)</a>
+        <p lang="en">Every number on this page is copied from the README of the project, which takes it from the tables under <code>analysis/tables/</code>. The videos are recorded with the project's own renderer and recompressed for the web.</p><p lang="es">Todas las cifras de esta página están copiadas del README del proyecto, que las toma de las tablas de <code>analysis/tables/</code>. Los vídeos están grabados con el propio grabador del proyecto y recomprimidos para la web.</p>
+    </section>
+</main>
+
+<script src="data.js?v=e63f3f7c"></script>
+<script src="undercanopy.js?v=2e6a7006"></script>
+
+    <footer class="footer">
+        <div class="footer-bottom">
+            <span><span data-i18n="footer.content">Contenido bajo</span> <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> · <span data-i18n="footer.code">Código bajo</span> <a href="../../LICENSE">MIT</a></span>
+        </div>
+    </footer>
+    <button class="back-to-top" id="back-to-top" aria-label="Volver arriba" data-i18n-aria="backtotop">↑</button>
+
+    <div class="na-scrollbar" aria-hidden="true">
+        <svg id="na-svg"
+             viewBox="115 470 1757 188"
+             preserveAspectRatio="xMidYMid meet"
+             xmlns="http://www.w3.org/2000/svg">
+            <g transform="translate(0,1080) scale(0.1,-0.1)" fill="currentColor" opacity="0.5">
+                <path d="M18272 5803 c-11 -27 -295 -844 -304 -872 -4 -12 -97 -14 -639 -13 -349 1 -4061 9 -8249 18 -4188 8 -7638 17 -7667 20 l-52 5 -3 247 c-3 230 -4 250 -25 287 -44 84 -104 115 -216 115 -87 0 -131 -16 -186 -66 l-39 -35 -14 43 -15 43 -71 3 -72 3 2 -347 3 -346 90 -2 90 -1 5 225 c6 261 12 285 84 320 50 24 66 25 111 6 57 -24 60 -37 65 -306 l5 -245 945 -2 c520 -1 3798 -9 7285 -18 7118 -17 8644 -19 8652 -11 3 3 24 61 48 128 l41 123 210 0 209 0 41 -125 41 -125 61 -3 60 -3 -45 128 c-25 70 -67 191 -94 268 -27 77 -82 235 -122 350 l-74 210 -75 3 c-74 3 -75 2 -86 -25z m173 -325 c43 -128 80 -239 83 -245 3 -10 -36 -13 -173 -13 -137 0 -176 3 -173 13 3 6 40 117 83 245 43 127 83 232 90 232 6 0 47 -105 90 -232z"/>
+            </g>
+            <rect id="na-thumb-rect" x="115" y="648" width="300" height="8" rx="4" fill="currentColor" opacity="0.7"/>
+        </svg>
+    </div>
+
+    <script>
+        // Dark mode (apply before paint to avoid flash)
+        (function() {
+            const saved = localStorage.getItem('theme');
+            if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+        document.addEventListener('DOMContentLoaded', function() {
+            // Dark mode toggle button
+            const btn = document.getElementById('dark-toggle');
+            if (btn) {
+                btn.addEventListener('click', function() {
+                    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+                    document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+                    localStorage.setItem('theme', isDark ? 'light' : 'dark');
+                });
+            }
+            // Back to top button
+            const backBtn = document.getElementById('back-to-top');
+            if (backBtn) {
+                window.addEventListener('scroll', function() {
+                    backBtn.classList.toggle('visible', window.scrollY > 600);
+                });
+                backBtn.addEventListener('click', function() {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            }
+            // nA scrollbar — thumb moves along X within the real viewBox (115 → 1872)
+            const naThumb = document.getElementById('na-thumb-rect');
+            if (naThumb) {
+                const TRACK_START = 115;
+                const TRACK_END = 1872;
+                const TRACK_LEN = TRACK_END - TRACK_START;
+                function updateNaThumb() {
+                    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+                    if (maxScroll <= 0) return;
+                    const ratio = window.scrollY / maxScroll;
+                    const thumbW = Math.max(80, TRACK_LEN * (window.innerHeight / document.documentElement.scrollHeight));
+                    const pos = TRACK_START + ratio * (TRACK_LEN - thumbW);
+                    naThumb.setAttribute('x', pos.toFixed(1));
+                    naThumb.setAttribute('width', thumbW.toFixed(1));
+                }
+                window.addEventListener('scroll', updateNaThumb, { passive: true });
+                window.addEventListener('resize', updateNaThumb);
+                updateNaThumb();
+            }
+            // Navbar animation: nousArchives ↔ n_A
+            const navWordmark = document.getElementById('nav-wordmark');
+            if (navWordmark) {
+                const THRESHOLD = 80;
+                let isCollapsed = false;
+                function updateWordmark() {
+                    const shouldCollapse = window.scrollY > THRESHOLD;
+                    if (shouldCollapse !== isCollapsed) {
+                        isCollapsed = shouldCollapse;
+                        navWordmark.classList.toggle('collapsed', isCollapsed);
+                    }
+                }
+                window.addEventListener('scroll', updateWordmark, { passive: true });
+                updateWordmark();
+            }
+        });
+    </script>
+</body>
+</html>

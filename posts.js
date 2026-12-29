@@ -1,5 +1,19 @@
 const POSTS = [
   {
+    "title": "What is seen from under a lemon tree",
+    "tldr": "What can a ground robot under a lemon tree see of its leaves? A simulation study, with nine videos and three robots in 3D.",
+    "date": "2026-12-29",
+    "type": "articulo",
+    "tags": [
+      "ia"
+    ],
+    "readtime": "8 min",
+    "wordcount": 1606,
+    "author": "Ángel Allepuz",
+    "authorSlug": "angel",
+    "url": "angel/undercanopy/index.html"
+  },
+  {
     "title": "Knowing a Thing by Its Powers",
     "tldr": "Does the way a transformer ingests an object condition how it generalizes? An interactive summary of the paper, with the full text in PDF.",
     "date": "2026-11-16",
@@ -9,7 +23,7 @@ const POSTS = [
       "ml"
     ],
     "readtime": "9 min",
-    "wordcount": 1726,
+    "wordcount": 1846,
     "author": "Ángel Allepuz",
     "authorSlug": "angel",
     "url": "angel/knowing-a-thing-by-its-powers/index.html"
