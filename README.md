@@ -34,22 +34,31 @@ authorSlug: angel|javi|antonio
 
 El campo `title` no puede ser un placeholder. Si el build detecta un título vacío, salta el archivo.
 
-### 3. Abre un Pull Request a `main`
+### 3. Genera las páginas
+
+```bash
+npm install      # solo la primera vez
+npm run build
+```
+
+Genera los `.html` y actualiza `posts.js`. Los archivos generados se suben en el mismo PR.
+
+### 4. Abre un Pull Request a `main`
 
 Cuando el artículo esté listo, abre un PR desde tu rama hacia `main` en GitHub.
 
 - Solo el admin (`allepuzz`) puede aprobar y mergear PRs a `main`.
 - Push directo a `main` está bloqueado.
 
-### 4. Build automático
+### 5. Comprobaciones y publicación
 
-Al mergear el PR, GitHub Actions ejecuta automáticamente:
+En cada PR, GitHub Actions ejecuta:
 
-1. `npm install`
-2. `node scripts/build.js` — genera los `.html` y actualiza `posts.js`
-3. El bot hace commit y push de los archivos generados con `[skip ci]`
+1. **Build** — `npm ci` y `node scripts/build.js`; falla si la construcción crea archivos que no están en el PR
+2. **Secret scan** — TruffleHog
+3. **CodeQL** — JavaScript y los workflows
 
-GitHub Pages sirve el resultado en cuanto el bot pushea.
+Al mergear, GitHub Pages sirve el resultado. Nada genera páginas después del merge.
 
 ---
 
