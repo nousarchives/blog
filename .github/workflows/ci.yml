@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# The jobs only read the repository
+permissions:
+  contents: read
+
+# Cancel superseded runs for the same PR
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: node scripts/build.js
+
+      - name: Generated pages are committed
+        # main only takes pull requests, so nothing can add a generated page after the merge:
+        # a post whose page is missing from the pull request would never be published.
+        run: |
+          missing=$(git status --porcelain | grep '^??' || true)
+          if [ -n "$missing" ]; then
+            echo "::error::The build created files that are not in this pull request. Run 'npm run build' and commit them."
+            echo "$missing"
+            exit 1
+          fi
+
+  secrets:
+    name: Secret scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: TruffleHog
+        uses: trufflesecurity/trufflehog@main
+        with:
+          extra_args: --only-verified
