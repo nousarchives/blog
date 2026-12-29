@@ -1,5 +1,5 @@
 ---
-title: "Undercanopy"
+title: "What is seen from under a lemon tree"
 tldr: "What can a ground robot under a lemon tree see of its leaves? A simulation study, with nine videos and three robots in 3D."
 date: 2026-12-29
 type: articulo
